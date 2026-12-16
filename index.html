@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Египет 4×4 — демо</title>
+<link rel="stylesheet" href="style.css?v=35ef3207df">
+<script defer src="game.js?v=99c97375fb"></script>
+</head>
+<body>
+<main id="stage" aria-label="Египет 4×4">
+  <div class="art"></div>
+  <button class="back" data-action="home" aria-label="Назад"></button>
+  <button class="wallet" aria-label="Демо-баланс" data-action="wallet"><span id="balance"></span></button>
+  <section class="summary">
+    <button data-action="payouts" aria-label="Совпадения и коэффициенты"><b id="coef"></b></button>
+    <div class="roll"><strong id="status"></strong>
+      <div class="pair">
+        <button id="previous" data-action="previous" aria-label="Предыдущий бросок">‹</button>
+        <span id="dice"></span>
+        <button id="next" data-action="next" aria-label="Следующий бросок">›</button>
+      </div>
+    </div>
+    <button class="rules" data-action="rules" aria-label="ФНР · Правила демоверсии"></button>
+  </section>
+  <div class="wings"></div>
+  <div class="sand"></div>
+  <div id="field" aria-label="Игровое поле"></div>
+  <svg class="win-links" viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <mask id="outside-plates"><rect width="400" height="400" fill="white"/></mask>
+      <path id="win-route" fill="none"/>
+    </defs>
+    <g mask="url(#outside-plates)" fill="none" stroke-linejoin="round">
+      <use href="#win-route" stroke="#009d9b" stroke-width="9" opacity=".5"/>
+      <use href="#win-route" stroke="#eafffb" stroke-width="4"/>
+    </g>
+  </svg>
+  <div id="result"></div>
+  <section class="console">
+    <div><button id="auto" data-action="auto" aria-label="Автоигра"></button>
+    <button data-action="menu" aria-label="Меню"></button></div>
+    <button id="play" data-action="play">СТАВКА</button>
+    <div><button id="increase" data-action="increase" aria-label="Увеличить ставку"></button>
+    <b id="stake"></b>
+    <button id="decrease" data-action="decrease" aria-label="Уменьшить ставку"></button></div>
+  </section>
+  <div id="chips"></div>
+  <p id="announcement" role="status"></p>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button class="close" data-action="close" aria-label="Закрыть">×</button>
+    <h2 id="panel-title"></h2>
+    <div id="panel-content"></div>
+  </dialog>
+</main>
+</body>
+</html>
